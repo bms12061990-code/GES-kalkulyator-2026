@@ -1,18 +1,14 @@
 name: Build EXE
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install PyInstaller
-        run: pip install pyinstaller
-      - name: Build EXE
-        run: pyinstaller --onefile --windowed main.py
+        with: { python-version: '3.12' }
+      - run: python -m unittest -v
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name GES-kalkulyator ges_kalkulyator.py
       - uses: actions/upload-artifact@v4
-        with:
-          name: Kalkulyator-GES
-          path: dist/main.exe
+        with: { name: GES-kalkulyator-exe, path: dist/GES-kalkulyator.exe }
